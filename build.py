@@ -17,6 +17,16 @@ fields = {
     'Affiliation': ['Independent user','Contributor, employee or other affiliate'],
 }
 confirm = 'I personally attempted this within the past 30 days and agree to publish this report.'
+def yaml_lines(obj, indent=0):
+    pad = ' ' * indent
+    for key, value in (obj.items() if isinstance(obj,dict) else ((None,v) for v in obj)):
+        prefix = pad + (key+':' if key else '-')
+        if isinstance(value,(list,dict)):
+            yield prefix
+            yield from yaml_lines(value, indent+2)
+        else:
+            yield prefix+' '+json.dumps(value)
+
 def form():
     body = [{'type':'markdown','attributes':{'value':'Your answers and GitHub username are public. One review per account per project. Edit your previous issue to update it. Keep the [Review] prefix.'}}]
     for name, choices in fields.items():
@@ -26,7 +36,7 @@ def form():
         body.append({'type':kind,'attributes':{'label':name,**opts},'validations':{'required':True}})
     body.append({'type':'checkboxes','attributes':{'label':'Confirmation','options':[{'label':confirm,'required':True}]}})
     obj = {'name':'Review a project','description':'Share a real task, including unsuccessful setup.','title':'[Review] ','labels':['review'],'body':body}
-    Path('.github/ISSUE_TEMPLATE/review.yml').write_text(json.dumps(obj,indent=2)+'\n')
+    Path('.github/ISSUE_TEMPLATE/review.yml').write_text('\n'.join(yaml_lines(obj))+'\n')
 
 def export(issues,now):
     result = {}

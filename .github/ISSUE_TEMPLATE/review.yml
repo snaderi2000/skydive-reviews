@@ -1,161 +1,117 @@
-{
-  "name": "Review a project",
-  "description": "Share a real task, including unsuccessful setup.",
-  "title": "[Review] ",
-  "labels": [
-    "review"
-  ],
-  "body": [
-    {
-      "type": "markdown",
-      "attributes": {
-        "value": "Your answers and GitHub username are public. One review per account per project. Edit your previous issue to update it. Keep the [Review] prefix."
-      }
-    },
-    {
-      "type": "dropdown",
-      "attributes": {
-        "label": "Project",
-        "options": [
-          "Anil-matcha/open-skydive",
-          "approximatelabs/OpenSkydive",
-          "etoilee-ai/openhoot",
-          "Mars-CRM-Agent/OpenSkydive",
-          "nafisfaysal/OpenSkydive",
-          "Nexting-ai/open-skydive",
-          "Rikinshah787/open-skydive",
-          "saadkamal/opensky",
-          "Steelman-Labs/open-skydive",
-          "ThinkFlowLab/openSkydive",
-          "UllrAI/OpenSkydive",
-          "Valen-Team/open-skydive",
-          "walidboulanouar/freefall",
-          "wr-web/openskydive"
-        ]
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "dropdown",
-      "attributes": {
-        "label": "Platform",
-        "options": [
-          "macOS",
-          "Windows",
-          "Linux",
-          "Other"
-        ]
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "dropdown",
-      "attributes": {
-        "label": "Task",
-        "options": [
-          "Browsing",
-          "Coding",
-          "Documents and data",
-          "Creative work",
-          "Desktop automation",
-          "Other"
-        ]
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "input",
-      "attributes": {
-        "label": "Version and model",
-        "description": "Include the version and model if known, or enter Unknown."
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "dropdown",
-      "attributes": {
-        "label": "Outcome",
-        "options": [
-          "Finished unaided",
-          "Finished with help",
-          "Did not finish",
-          "Setup failed"
-        ]
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "dropdown",
-      "attributes": {
-        "label": "Would you choose it again over your usual method for this task?",
-        "options": [
-          "Yes",
-          "Unsure",
-          "No"
-        ]
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "dropdown",
-      "attributes": {
-        "label": "Used on another day for a real task?",
-        "options": [
-          "Yes",
-          "No",
-          "Too early to tell"
-        ]
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "textarea",
-      "attributes": {
-        "label": "What happened?",
-        "description": "Describe your latest real task and the result in 15 to 700 characters. Include any intervention or setup failure. No private information."
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "dropdown",
-      "attributes": {
-        "label": "Affiliation",
-        "options": [
-          "Independent user",
-          "Contributor, employee or other affiliate"
-        ]
-      },
-      "validations": {
-        "required": true
-      }
-    },
-    {
-      "type": "checkboxes",
-      "attributes": {
-        "label": "Confirmation",
-        "options": [
-          {
-            "label": "I personally attempted this within the past 30 days and agree to publish this report.",
-            "required": true
-          }
-        ]
-      }
-    }
-  ]
-}
+name: "Review a project"
+description: "Share a real task, including unsuccessful setup."
+title: "[Review] "
+labels:
+  - "review"
+body:
+  -
+    type: "markdown"
+    attributes:
+      value: "Your answers and GitHub username are public. One review per account per project. Edit your previous issue to update it. Keep the [Review] prefix."
+  -
+    type: "dropdown"
+    attributes:
+      label: "Project"
+      options:
+        - "Anil-matcha/open-skydive"
+        - "approximatelabs/OpenSkydive"
+        - "etoilee-ai/openhoot"
+        - "Mars-CRM-Agent/OpenSkydive"
+        - "nafisfaysal/OpenSkydive"
+        - "Nexting-ai/open-skydive"
+        - "Rikinshah787/open-skydive"
+        - "saadkamal/opensky"
+        - "Steelman-Labs/open-skydive"
+        - "ThinkFlowLab/openSkydive"
+        - "UllrAI/OpenSkydive"
+        - "Valen-Team/open-skydive"
+        - "walidboulanouar/freefall"
+        - "wr-web/openskydive"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    attributes:
+      label: "Platform"
+      options:
+        - "macOS"
+        - "Windows"
+        - "Linux"
+        - "Other"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    attributes:
+      label: "Task"
+      options:
+        - "Browsing"
+        - "Coding"
+        - "Documents and data"
+        - "Creative work"
+        - "Desktop automation"
+        - "Other"
+    validations:
+      required: true
+  -
+    type: "input"
+    attributes:
+      label: "Version and model"
+      description: "Include the version and model if known, or enter Unknown."
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    attributes:
+      label: "Outcome"
+      options:
+        - "Finished unaided"
+        - "Finished with help"
+        - "Did not finish"
+        - "Setup failed"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    attributes:
+      label: "Would you choose it again over your usual method for this task?"
+      options:
+        - "Yes"
+        - "Unsure"
+        - "No"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    attributes:
+      label: "Used on another day for a real task?"
+      options:
+        - "Yes"
+        - "No"
+        - "Too early to tell"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    attributes:
+      label: "What happened?"
+      description: "Describe your latest real task and the result in 15 to 700 characters. Include any intervention or setup failure. No private information."
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    attributes:
+      label: "Affiliation"
+      options:
+        - "Independent user"
+        - "Contributor, employee or other affiliate"
+    validations:
+      required: true
+  -
+    type: "checkboxes"
+    attributes:
+      label: "Confirmation"
+      options:
+        -
+          label: "I personally attempted this within the past 30 days and agree to publish this report."
+          required: true
