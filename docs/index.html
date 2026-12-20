@@ -8,10 +8,10 @@
 <main>
 <div class="kicker">OPEN-SOURCE DESKTOP AGENTS</div>
 <h1>Which desktop agents do users like?</h1>
-<p class="lead">Compare satisfaction ratings with opinions from project issues and comments. Select a bar to read the feedback behind it.</p>
+<p class="lead">Explore 200 projects. Compare satisfaction ratings with opinions from project issues and comments. Select a bar to read the feedback behind it.</p>
 <section class="stats" aria-label="Overview" id="stats"></section>
-<div class="tabs"><button id="overview" aria-pressed="true">Overview</button><button id="all" aria-pressed="false">All projects</button><button id="notes" aria-pressed="false">Other discussions</button></div>
-<section class="filters"><input type="search" placeholder="Search project or owner" aria-label="Search projects" id="query"><select id="source" aria-label="Review source"><option value="">Both sources</option><option>Direct</option><option>GitHub</option></select><select id="platform" aria-label="Platform"></select><select id="task" aria-label="Task"></select><select id="sort" aria-label="Sort chart"><option>Opinion count</option><option>Positive share</option><option>Project name</option></select><button id="reset">Reset</button></section>
+<div class="tabs"><button id="overview" aria-pressed="true">Overview</button><button id="all" aria-pressed="false">Top 200</button><button id="mac" aria-pressed="false">Mac projects</button><button id="notes" aria-pressed="false">Other discussions</button></div>
+<section class="filters"><input type="search" placeholder="Search project or owner" aria-label="Search projects" id="query"><select id="source" aria-label="Review source"><option value="">Both sources</option><option>Direct</option><option>GitHub</option></select><select id="platform" aria-label="Reviewer platform"></select><select id="task" aria-label="Task"></select><select id="sort" aria-label="Sort chart"><option>Opinion count</option><option>GitHub stars</option><option>Positive share</option><option>Project name</option></select><button id="reset">Reset</button></section>
 <section class="card">
 <div class="top"><div><h2 id="title">User sentiment</h2><div role="status" id="status">Loading reviews…</div></div>
 <div id="switch"><button aria-pressed="true" id="counts">Counts</button><button aria-pressed="false" id="shares">Share</button></div></div>
@@ -20,7 +20,7 @@
 <section id="results"></section>
 <div class="bottom"><span id="caption"></span><button id="more">Show all projects</button></div></section>
 <footer id="method"><h2>How to read the chart</h2>
-<div class="columns"><div><h3>What counts?</h3><p>One opinion per GitHub account and project. A direct rating replaces an imported opinion from the same account. Disclosed project affiliates are excluded.</p><p>All projects includes tools with no opinions yet. Other discussions keeps unscored task reports available.</p></div>
+<div class="columns"><div><h3>What counts?</h3><p>One opinion per GitHub account and project. A direct rating replaces an imported opinion from the same account. Disclosed project affiliates are excluded.</p><p>Top 200 lists projects by GitHub stars as of December 20, 2026. Stars never affect sentiment. Mac projects lists tools with documented Mac support, including previews. The macOS filter selects opinions from Mac users. Other discussions keeps unscored task reports available.</p></div>
 <div><h3>How is sentiment measured?</h3><p>Direct ratings of 4–5 out of 5 are positive, 3 is neutral and 1–2 are negative. For GitHub discussions we classify expressed praise, criticism or a mix of both. A bug alone is unscored.</p><p>Positive share is positive opinions divided by all scored opinions. Task completion and willingness to return are separate details.</p></div>
 <div><h3>How current is it?</h3><p>The GitHub sample was curated on December 20, 2026. Some opinions concern specific features or older versions. Direct reviews update through GitHub Actions.</p><p>Neither source is a representative sample. <a href="https://github.com/snaderi2000/skydive-reviews#methodology">Read the methodology</a> or <a href="https://github.com/snaderi2000/skydive-reviews/issues/new">suggest a correction</a>.</p></div></div></footer>
 </main></body></html>

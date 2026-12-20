@@ -130,5 +130,45 @@
     "os": "macOS",
     "task": "General",
     "detail": "After extensive use on a Mac, the author found Freefall fell short on speed and fluidity and wanted major improvements."
+  },
+  {
+    "repo": "AryaBandhu/jiwa",
+    "url": "https://github.com/AryaBandhu/jiwa/issues/18",
+    "account": 114118419,
+    "status": "Negative",
+    "os": "Windows",
+    "task": "Voice",
+    "detail": "A Windows 11 user described a frustrating experience trying to get voice activation working after extensive troubleshooting.",
+    "date": "2026-12-19"
+  },
+  {
+    "repo": "saadkamal/opensky",
+    "url": "https://github.com/saadkamal/opensky/issues/462#issuecomment-7860436493",
+    "account": 93178788,
+    "status": "Negative",
+    "os": "Windows",
+    "task": "Desktop automation",
+    "detail": "A user found the app nearly unusable because it repeatedly paused without input. They also criticized offline Chinese speech recognition.",
+    "date": "2026-12-19"
+  },
+  {
+    "repo": "sourabhsinha396/opendive",
+    "url": "https://github.com/sourabhsinha396/opendive/issues/36",
+    "account": 3493339,
+    "status": "Mixed",
+    "os": "Other",
+    "task": "Voice",
+    "detail": "The user praised typed input with a local Qwen model but reported that voice requests were rejected.",
+    "date": "2026-12-18"
+  },
+  {
+    "repo": "walidboulanouar/freefall",
+    "url": "https://github.com/walidboulanouar/freefall/issues/2399",
+    "account": 143999002,
+    "status": "Mixed",
+    "os": "Windows",
+    "task": "Browsing",
+    "detail": "The user liked Freefall in Chrome but found Firefox difficult to use because failed actions did not recover.",
+    "date": "2026-12-19"
   }
 ]

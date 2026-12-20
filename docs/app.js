@@ -13,22 +13,23 @@ function link(parent,title,url,cls){
  n.href=url
  return n
 }
-let projects,notes,rows,mode='overview',shares=true
+let catalog,projects,notes,rows,mode='overview',shares=true
 const sources=['source','platform','task']
 function options(id,values,title){
  el(id).replaceChildren(new Option(title,''),...values.map(v=>new Option(v,v)))
 }
 function selectMode(id){
  mode=id
- for(const k of ['overview','all','notes'])el(k).setAttribute('aria-pressed',String(k===mode))
+ el('sort').value=['all','mac'].includes(mode)?'GitHub stars':'Opinion count'
+ for(const k of ['overview','all','mac','notes'])el(k).setAttribute('aria-pressed',String(k===mode))
  const other=mode==='notes'
  for(const k of [...sources,'sort','legend','switch','warning','more'])el(k).hidden=other
- el('title').textContent=other?'Other discussions':'User sentiment'
+ el('title').textContent=other?'Other discussions':mode==='mac'?'Mac projects':mode==='all'?'Top 200 projects':'User sentiment'
  el('query').placeholder=other?'Search discussions':'Search project or owner'
  render()
 }
 function reset(){
- el('sort').selectedIndex=0
+ el('sort').value=['all','mac'].includes(mode)?'GitHub stars':'Opinion count'
  for(const id of ['query',...sources])el(id).value=''
  render()
 }
@@ -51,6 +52,7 @@ function panel(parent,x){
  const p=node('div',parent,null,'panel')
  const head=node('div',p,null,'links')
  link(head,'View repository','https://github.com/'+x.repo)
+ if(catalog[x.repo].mac)link(head,'Mac documentation','https://github.com/'+x.repo+'#readme')
  link(head,'Write a review',root+'/issues/new?template=review.yml&title='+encodeURIComponent('[Review] '+x.repo))
  if(!x.n)node('p',p,'No matching opinions yet.')
  else{
@@ -87,20 +89,22 @@ function render(){
   el('caption').textContent='Feature requests, secondhand reports and other context.'
   return
  }
- const data=rows.filter(x=>x.repo.toLowerCase().includes(q)&&(!src||x.source===src)&&(!os||x.os===os)&&(!task||x.task===task))
+ const allowed=r=>r.toLowerCase().includes(q)&&(mode!=='mac'||catalog[r].mac)
+ const data=rows.filter(x=>allowed(x.repo)&&(!src||x.source===src)&&(!os||x.os===os)&&(!task||x.task===task))
  stats(data)
- let list=projects.filter(repo=>repo.toLowerCase().includes(q)).map(repo=>{
+ let list=projects.filter(allowed).map(repo=>{
   const reviews=data.filter(x=>x.repo===repo)
   return {repo,reviews,...score(reviews)}
- }).filter(x=>mode==='all'||x.n).sort((a,b)=>b.n-a.n||a.repo.localeCompare(b.repo))
+ }).filter(x=>(mode!=='overview'&&!src&&!os&&!task)||x.n).sort((a,b)=>b.n-a.n||a.repo.localeCompare(b.repo))
  const order=el('sort').value
+ if(order==='GitHub stars')list.sort((a,b)=>catalog[b.repo].stars-catalog[a.repo].stars||a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()))
  if(order==='Positive share')list.sort((a,b)=>(b.share??-1)-(a.share??-1))
  if(order==='Project name')list.sort((a,b)=>a.repo.split('/')[1].localeCompare(b.repo.split('/')[1]))
  el('status').textContent=list.length+' projects · '+data.length+' opinions · Sorted by '+order.toLowerCase()
  el('counts').setAttribute('aria-pressed',String(!shares))
  el('shares').setAttribute('aria-pressed',String(shares))
- el('more').textContent=mode==='all'?'Show reviewed projects':'Show all projects'
- el('caption').textContent=shares?'Each bar totals 100%. Small samples can be misleading.':'Bar length shows the number of opinions. Each account counts once per project.'
+ el('more').textContent=mode!=='overview'?'Show reviewed projects':'Show all projects'
+ el('caption').textContent=mode==='mac'?'Mac support is project-reported and may be experimental. Choose macOS to limit feedback to Mac users.':shares?'Each bar totals 100%. Small samples can be misleading.':'Bar length shows the number of opinions. Each account counts once per project.'
  if(!list.length){
   node('p',result,'No opinions match these filters. Try a different source or view all projects.','empty')
   return
@@ -117,10 +121,12 @@ function render(){
   const box=node('details',result),bar=node('summary',box)
   const [owner,name]=x.repo.split('/')
   const label=node('div',bar,null,'label')
-  node('b',label,name)
+  node('b',label,(order==='GitHub stars'?(list.indexOf(x)+1)+'. ':'')+name)
   node('small',label,owner)
+  const info=catalog[x.repo]
+  node('small',label,'★ '+info.stars.toLocaleString('en-US')+(info.mac?'  ·  Mac':''),'meta')
   const track=node('div',bar,null,'track')
-  if(!x.n)node('small',track,'No opinions')
+  if(!x.n)node('small',track,'No opinions yet')
   else for(const [i,n] of x.counts.entries()){
     if(!n)continue
     const width=100*n/(shares?x.n:end)
@@ -133,20 +139,21 @@ function render(){
   panel(box,x)
  }
 }
-Promise.all(['projects','notes','github','reviews'].map(async file=>{
+Promise.all(['projects','notes','github','reviews','catalog'].map(async file=>{
  const res=await fetch(file+'.json')
  if(!res.ok)throw Error(file)
  return res.json()
-})).then(([repos,context,imports,direct])=>{
+})).then(([repos,context,imports,direct,metadata])=>{
+ catalog=metadata
  projects=repos
  notes=context
  rows=combine(imports,direct)
- options('platform',['Android','Linux','macOS','Windows','Other'],'All platforms')
+ options('platform',['Android','Linux','macOS','Windows','Other'],'All reviewer platforms')
  options('task',['General','Browsing','Coding','Creative work','Desktop automation','Documents and data','Setup','Voice','Other'],'All tasks')
- for(const id of ['overview','all','notes'])el(id).onclick=()=>selectMode(id)
+ for(const id of ['overview','all','mac','notes'])el(id).onclick=()=>selectMode(id)
  for(const id of ['query','sort',...sources])el(id).oninput=render
  el('reset').onclick=reset
- el('more').onclick=()=>{selectMode(mode==='all'?'overview':'all');el('title').scrollIntoView()}
+ el('more').onclick=()=>{selectMode(mode!=='overview'?'overview':'all');el('title').scrollIntoView()}
  for(const id of ['counts','shares'])el(id).onclick=()=>{shares=id==='shares';render()}
  selectMode('overview')
 }).catch(()=>{el('status').textContent='Could not load the data. Refresh or visit the GitHub repository.'})

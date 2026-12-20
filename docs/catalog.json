@@ -1,0 +1,802 @@
+{
+  "walidboulanouar/freefall": {
+    "stars": 35658,
+    "mac": true
+  },
+  "saadkamal/opensky": {
+    "stars": 6503,
+    "mac": true
+  },
+  "Anil-matcha/open-skydive": {
+    "stars": 4423,
+    "mac": true
+  },
+  "lymvista/DeskDive": {
+    "stars": 4373,
+    "mac": true
+  },
+  "web-casa/divemakeup": {
+    "stars": 1164,
+    "mac": true
+  },
+  "milind-soni/tiptour-macos": {
+    "stars": 781,
+    "mac": true
+  },
+  "icodehq/icode-dive": {
+    "stars": 570,
+    "mac": true
+  },
+  "EschatiaLabs/localdive": {
+    "stars": 526,
+    "mac": true
+  },
+  "Valen-Team/open-skydive": {
+    "stars": 467,
+    "mac": true
+  },
+  "AryaBandhu/jiwa": {
+    "stars": 347,
+    "mac": true
+  },
+  "MiG-NJU/MiniSkydive": {
+    "stars": 311,
+    "mac": true
+  },
+  "castor639/airglide": {
+    "stars": 301,
+    "mac": true
+  },
+  "colonelpanic8/freefall": {
+    "stars": 298,
+    "mac": false
+  },
+  "LarryWg/freedive": {
+    "stars": 207,
+    "mac": false
+  },
+  "Steelman-Labs/open-skydive": {
+    "stars": 193,
+    "mac": true
+  },
+  "nafisfaysal/OpenSkydive": {
+    "stars": 180,
+    "mac": true
+  },
+  "zicojiao/opendive": {
+    "stars": 179,
+    "mac": true
+  },
+  "howtomakeaname/dsh-cua-turbo": {
+    "stars": 170,
+    "mac": true
+  },
+  "ThinkFlowLab/openSkydive": {
+    "stars": 166,
+    "mac": true
+  },
+  "TianyuCodings/NanoSkydive": {
+    "stars": 164,
+    "mac": true
+  },
+  "kenveroworks/benson": {
+    "stars": 161,
+    "mac": true
+  },
+  "Souravdey777/notchling": {
+    "stars": 159,
+    "mac": true
+  },
+  "Mars-CRM-Agent/OpenSkydive": {
+    "stars": 158,
+    "mac": true
+  },
+  "bigai-nlco/Doppio": {
+    "stars": 134,
+    "mac": true
+  },
+  "BOT-HARI-01/opendive": {
+    "stars": 120,
+    "mac": true
+  },
+  "sahilmahendrakar/opendive": {
+    "stars": 119,
+    "mac": true
+  },
+  "Abhishek764/opensky": {
+    "stars": 115,
+    "mac": true
+  },
+  "OpenSkyDrive/openskydrive": {
+    "stars": 106,
+    "mac": true
+  },
+  "etoilee-ai/openhoot": {
+    "stars": 102,
+    "mac": true
+  },
+  "elreco/opendive": {
+    "stars": 91,
+    "mac": true
+  },
+  "prasanthsasikumar/openclicky": {
+    "stars": 80,
+    "mac": true
+  },
+  "carbongotfound/altitude": {
+    "stars": 78,
+    "mac": true
+  },
+  "weishuyue/SkydiveKit": {
+    "stars": 71,
+    "mac": true
+  },
+  "UllrAI/OpenSkydive": {
+    "stars": 64,
+    "mac": true
+  },
+  "zqkra/cloudglide": {
+    "stars": 64,
+    "mac": true
+  },
+  "aninstein/openskydive": {
+    "stars": 60,
+    "mac": true
+  },
+  "sourabhsinha396/opendive": {
+    "stars": 60,
+    "mac": true
+  },
+  "PHANTOMTONYT/line": {
+    "stars": 56,
+    "mac": false
+  },
+  "MARYCOMPLEX/OpenDive": {
+    "stars": 55,
+    "mac": false
+  },
+  "ferdousmikdad/Mikuda": {
+    "stars": 53,
+    "mac": true
+  },
+  "starixs/StarDive": {
+    "stars": 47,
+    "mac": true
+  },
+  "priyanshusaini105/paraglide": {
+    "stars": 43,
+    "mac": false
+  },
+  "shreyvaughn/osmodive": {
+    "stars": 41,
+    "mac": true
+  },
+  "yang-yizhe/OpenDive": {
+    "stars": 39,
+    "mac": true
+  },
+  "Rikinshah787/open-skydive": {
+    "stars": 38,
+    "mac": true
+  },
+  "abuzar0013/spacedive": {
+    "stars": 37,
+    "mac": true
+  },
+  "wr-web/openskydive": {
+    "stars": 37,
+    "mac": true
+  },
+  "OttoOps/opendyv": {
+    "stars": 33,
+    "mac": true
+  },
+  "simplexai-labs/linger-skydive": {
+    "stars": 33,
+    "mac": true
+  },
+  "demeyer1/Autobot": {
+    "stars": 26,
+    "mac": true
+  },
+  "andrewmlu/parachute": {
+    "stars": 25,
+    "mac": true
+  },
+  "gvbytes/BlueSki": {
+    "stars": 24,
+    "mac": true
+  },
+  "Nexting-ai/open-skydive": {
+    "stars": 24,
+    "mac": true
+  },
+  "PansaLegrand/open-source-skydive": {
+    "stars": 22,
+    "mac": true
+  },
+  "Heman10x-NGU/skydrift-openskydive": {
+    "stars": 20,
+    "mac": true
+  },
+  "Piyusinha/open-skydive-alternative": {
+    "stars": 20,
+    "mac": true
+  },
+  "thekaifansari01/Jarvis-OS-Agent": {
+    "stars": 20,
+    "mac": false
+  },
+  "mikilezen/arsidesk": {
+    "stars": 19,
+    "mac": false
+  },
+  "byte271/BlinkDive": {
+    "stars": 17,
+    "mac": true
+  },
+  "huangciallo67-dotcom/freefall-windows": {
+    "stars": 17,
+    "mac": false
+  },
+  "ml-rust/gliderun": {
+    "stars": 16,
+    "mac": true
+  },
+  "falcons-eyes/open-skydive": {
+    "stars": 15,
+    "mac": true
+  },
+  "itcharge/SayDo": {
+    "stars": 15,
+    "mac": true
+  },
+  "kingcharleslzy-ai/deepfall": {
+    "stars": 15,
+    "mac": true
+  },
+  "Sh1fuIs/urPal": {
+    "stars": 15,
+    "mac": false
+  },
+  "anfreshman/dsh-skydive": {
+    "stars": 14,
+    "mac": true
+  },
+  "dhanushscience/PROJECT-OASIS": {
+    "stars": 13,
+    "mac": false
+  },
+  "GeekLuffy/ZeroDrag": {
+    "stars": 13,
+    "mac": false
+  },
+  "pesach/Parachuting": {
+    "stars": 13,
+    "mac": false
+  },
+  "terencela/spacedive": {
+    "stars": 13,
+    "mac": true
+  },
+  "VishalRaut2106/mitra": {
+    "stars": 13,
+    "mac": true
+  },
+  "swimchicken777/Freefall-for-Windows-GPU-edition-": {
+    "stars": 12,
+    "mac": false
+  },
+  "wenfengwang/opendive": {
+    "stars": 12,
+    "mac": true
+  },
+  "priyanshusta/ZEHEN": {
+    "stars": 11,
+    "mac": false
+  },
+  "techman44/dive-deck-mac": {
+    "stars": 11,
+    "mac": true
+  },
+  "the-ternellius/OpenPeeP": {
+    "stars": 11,
+    "mac": true
+  },
+  "SawhneySatvik/opendive": {
+    "stars": 10,
+    "mac": true
+  },
+  "approximatelabs/OpenSkydive": {
+    "stars": 9,
+    "mac": true
+  },
+  "ChenlizheMe/deepseek-open-skydive": {
+    "stars": 9,
+    "mac": false
+  },
+  "makersradar/stormrider-mcp": {
+    "stars": 9,
+    "mac": false
+  },
+  "tic-top/windive": {
+    "stars": 9,
+    "mac": true
+  },
+  "vicfei/Skydive": {
+    "stars": 9,
+    "mac": false
+  },
+  "zkcpku/OpenWebSkydive": {
+    "stars": 9,
+    "mac": false
+  },
+  "getyak/tapacross": {
+    "stars": 8,
+    "mac": true
+  },
+  "NOTWINT/Vibes": {
+    "stars": 8,
+    "mac": false
+  },
+  "okyssta/opendive": {
+    "stars": 8,
+    "mac": true
+  },
+  "hasanyahsitr/opendive": {
+    "stars": 7,
+    "mac": true
+  },
+  "Open-Ultron/OpenUltron": {
+    "stars": 7,
+    "mac": false
+  },
+  "toolod-glitch/freefall_mac": {
+    "stars": 7,
+    "mac": true
+  },
+  "abhinv98/blink": {
+    "stars": 6,
+    "mac": true
+  },
+  "AlanECE/skycraft": {
+    "stars": 6,
+    "mac": false
+  },
+  "isonlycoolie/starfall": {
+    "stars": 6,
+    "mac": true
+  },
+  "ppmpreetham/plonk": {
+    "stars": 6,
+    "mac": true
+  },
+  "HosniBelfeki/actilo": {
+    "stars": 5,
+    "mac": true
+  },
+  "Mosi-AI/SlimSkydive": {
+    "stars": 5,
+    "mac": true
+  },
+  "ramgopal99/saydo": {
+    "stars": 5,
+    "mac": false
+  },
+  "ReallyFloppyPenguin/OpenSkydive": {
+    "stars": 5,
+    "mac": true
+  },
+  "Samad126/veilrig": {
+    "stars": 5,
+    "mac": false
+  },
+  "abdul-haadi/glidewise": {
+    "stars": 4,
+    "mac": false
+  },
+  "apoorvgarg31/glide": {
+    "stars": 4,
+    "mac": true
+  },
+  "arshad-muhammad/thezero": {
+    "stars": 4,
+    "mac": true
+  },
+  "DhanushNehru/SpaceDive": {
+    "stars": 4,
+    "mac": true
+  },
+  "FSQ-lab/swoop": {
+    "stars": 4,
+    "mac": true
+  },
+  "helihui/freefall-win": {
+    "stars": 4,
+    "mac": false
+  },
+  "itsramananshul/flick": {
+    "stars": 4,
+    "mac": true
+  },
+  "kenveroworks/benson-windows": {
+    "stars": 4,
+    "mac": false
+  },
+  "nadkilani/jump-master": {
+    "stars": 4,
+    "mac": false
+  },
+  "owainlewis/skyfall": {
+    "stars": 4,
+    "mac": true
+  },
+  "PrabhashNandan78/winfall": {
+    "stars": 4,
+    "mac": false
+  },
+  "qocfick-dotcom/freefall-industrial": {
+    "stars": 4,
+    "mac": false
+  },
+  "ramitbuilds/OpenSkydive": {
+    "stars": 4,
+    "mac": true
+  },
+  "sonukumar-87/Cloudy": {
+    "stars": 4,
+    "mac": true
+  },
+  "aceparam/hover": {
+    "stars": 3,
+    "mac": true
+  },
+  "BurdenOff/fluidAct": {
+    "stars": 3,
+    "mac": true
+  },
+  "craftlab-ai/skycraft": {
+    "stars": 3,
+    "mac": false
+  },
+  "cyanseek/OpenSkydive-Windows": {
+    "stars": 3,
+    "mac": false
+  },
+  "FelixJiashengFu/freefall-windows": {
+    "stars": 3,
+    "mac": false
+  },
+  "gatesenman/openSkydive": {
+    "stars": 3,
+    "mac": true
+  },
+  "HamedMP/scubadive": {
+    "stars": 3,
+    "mac": true
+  },
+  "hrabanazviking/RuneForgeAI-SnowFall": {
+    "stars": 3,
+    "mac": false
+  },
+  "INotSleep/ripcord": {
+    "stars": 3,
+    "mac": false
+  },
+  "kareem-g/swoop": {
+    "stars": 3,
+    "mac": true
+  },
+  "kylan11/freedom-dive": {
+    "stars": 3,
+    "mac": false
+  },
+  "luffyxak/freefall-rs": {
+    "stars": 3,
+    "mac": true
+  },
+  "nanfengy/Swoop": {
+    "stars": 3,
+    "mac": false
+  },
+  "neel542/glide": {
+    "stars": 3,
+    "mac": true
+  },
+  "nisbenz/skydive-clone": {
+    "stars": 3,
+    "mac": true
+  },
+  "nishankk18/glide": {
+    "stars": 3,
+    "mac": true
+  },
+  "Open-Dev-Society/OpenSkydive": {
+    "stars": 3,
+    "mac": true
+  },
+  "rpaszekdev/opendive": {
+    "stars": 3,
+    "mac": true
+  },
+  "Shahriar-Saikat21/Gorilla": {
+    "stars": 3,
+    "mac": true
+  },
+  "swastikswarn/glide": {
+    "stars": 3,
+    "mac": true
+  },
+  "tony-sha/opendive": {
+    "stars": 3,
+    "mac": true
+  },
+  "Verisw/dsh-skydive": {
+    "stars": 3,
+    "mac": true
+  },
+  "x3r081/antigravity-computer-use": {
+    "stars": 3,
+    "mac": true
+  },
+  "Aadhihub/wingmate": {
+    "stars": 2,
+    "mac": true
+  },
+  "Amixx/opendive": {
+    "stars": 2,
+    "mac": true
+  },
+  "anzal1/openskydive": {
+    "stars": 2,
+    "mac": false
+  },
+  "Aryan418-dev/opendive": {
+    "stars": 2,
+    "mac": true
+  },
+  "atsicadellianef-hub/freefall-windows": {
+    "stars": 2,
+    "mac": true
+  },
+  "AZERDSQ131/Open-Skydive": {
+    "stars": 2,
+    "mac": false
+  },
+  "bairenx11/Ultra-Skydive": {
+    "stars": 2,
+    "mac": false
+  },
+  "BenjaminHornung/freefall-windows": {
+    "stars": 2,
+    "mac": false
+  },
+  "Cerbur/dsh-deepdive": {
+    "stars": 2,
+    "mac": true
+  },
+  "Conradmaker/freedive": {
+    "stars": 2,
+    "mac": true
+  },
+  "deongdion/OpenSkydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "FriedSushi87/mr-handy": {
+    "stars": 2,
+    "mac": false
+  },
+  "garv-seth/tachyhand": {
+    "stars": 2,
+    "mac": true
+  },
+  "glidebridge-ai/glidebridge": {
+    "stars": 2,
+    "mac": false
+  },
+  "iamvaar-dev/nodsky": {
+    "stars": 2,
+    "mac": true
+  },
+  "ImLukeF/scuba": {
+    "stars": 2,
+    "mac": true
+  },
+  "isma-is-dev/opendive": {
+    "stars": 2,
+    "mac": true
+  },
+  "jakemoshel/openskydiver": {
+    "stars": 2,
+    "mac": true
+  },
+  "kabudu/notdot": {
+    "stars": 2,
+    "mac": true
+  },
+  "lancelin111/open-skydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "lucaslessapacheco/freedive": {
+    "stars": 2,
+    "mac": false
+  },
+  "Luckycat133/lucky-skydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "lzx6133-cloud-all/dsh-skydive-win": {
+    "stars": 2,
+    "mac": false
+  },
+  "mdsabibahamedsad/Open-Skydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "Melinda-Mel/OpenSkydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "mmlong818/voxpilot": {
+    "stars": 2,
+    "mac": true
+  },
+  "MrArun005/FriedLiver-Code": {
+    "stars": 2,
+    "mac": true
+  },
+  "naveen672/max": {
+    "stars": 2,
+    "mac": true
+  },
+  "Onwardsight/Skyflare": {
+    "stars": 2,
+    "mac": true
+  },
+  "openskydive/skydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "pagebook1/seadive": {
+    "stars": 2,
+    "mac": true
+  },
+  "pawarvivek539/mac-claude-skydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "Ponyissix/kvm-agent": {
+    "stars": 2,
+    "mac": false
+  },
+  "portpowered/Wifedive": {
+    "stars": 2,
+    "mac": false
+  },
+  "prashant977/orbit": {
+    "stars": 2,
+    "mac": false
+  },
+  "qbicorn/skydiver": {
+    "stars": 2,
+    "mac": true
+  },
+  "retro-labs/OpenSkydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "runtime-si/Open-Skydive": {
+    "stars": 2,
+    "mac": false
+  },
+  "tejassachdeva2710/Glide": {
+    "stars": 2,
+    "mac": true
+  },
+  "theobarros22/skydiver-for-windows": {
+    "stars": 2,
+    "mac": false
+  },
+  "twna/open-skydive-live": {
+    "stars": 2,
+    "mac": false
+  },
+  "vaibhav4046/windfall": {
+    "stars": 2,
+    "mac": false
+  },
+  "vanshsharma69/ronnie": {
+    "stars": 2,
+    "mac": false
+  },
+  "vynoriq/showme": {
+    "stars": 2,
+    "mac": false
+  },
+  "Yangheyu123/ProSkydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "Yanhu007/open-skydive": {
+    "stars": 2,
+    "mac": true
+  },
+  "123blessin/Freefall-Windows": {
+    "stars": 1,
+    "mac": false
+  },
+  "1581691211/dsh-glide": {
+    "stars": 1,
+    "mac": false
+  },
+  "aaa-g/Bell": {
+    "stars": 1,
+    "mac": false
+  },
+  "abd-farith/skyfall": {
+    "stars": 1,
+    "mac": false
+  },
+  "abhijitsantra01/SkyDiveLite": {
+    "stars": 1,
+    "mac": false
+  },
+  "afei337/OpenSkydive-Windows": {
+    "stars": 1,
+    "mac": false
+  },
+  "AiChaosN/Claude4Dive": {
+    "stars": 1,
+    "mac": false
+  },
+  "Akchops/overcast": {
+    "stars": 1,
+    "mac": false
+  },
+  "AlbertAlchemist/wingsuit": {
+    "stars": 1,
+    "mac": false
+  },
+  "AllastorV/kitt-ai-agent": {
+    "stars": 1,
+    "mac": false
+  },
+  "Alshahriar-07/OpenDive": {
+    "stars": 1,
+    "mac": false
+  },
+  "amanjain8619/kaarya.ai": {
+    "stars": 1,
+    "mac": false
+  },
+  "AmphionTeam/Open-SkyDive": {
+    "stars": 1,
+    "mac": true
+  },
+  "AnshKanyadi/freedive": {
+    "stars": 1,
+    "mac": true
+  },
+  "aryamthecodebreaker/openskydive": {
+    "stars": 1,
+    "mac": true
+  },
+  "ashikuzzamanmoon/moon-dive": {
+    "stars": 1,
+    "mac": false
+  },
+  "AstroSoftwareMoon/AstroPilot": {
+    "stars": 1,
+    "mac": true
+  },
+  "bigerbigernerd/open-skydive": {
+    "stars": 1,
+    "mac": false
+  },
+  "Biki-hacker/seadive": {
+    "stars": 1,
+    "mac": false
+  }
+}

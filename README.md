@@ -4,6 +4,12 @@ How satisfied are people with open-source Skydive alternatives? Compare direct r
 
 **[Explore the site](https://snaderi2000.github.io/skydive-reviews/)** · **[Write a review](https://github.com/snaderi2000/skydive-reviews/issues/new?template=review.yml)** · [Browse public reviews](https://github.com/snaderi2000/skydive-reviews/issues?q=is%3Aissue%20label%3Areview) · [Read community reports](docs/notes.json)
 
+## Project coverage
+
+The Top 200 and Mac projects tabs sort by GitHub stars, independently of satisfaction. [Star counts and Mac labels](docs/catalog.json) are a December 20, 2026 snapshot. The directory combines public GitHub search results for Skydive, OpenSkydive, OpenAI Skydive and related topics with existing project lists. We screened for desktop agents, clients and related alternatives, excluding GitHub-marked forks, archived repositories and unrelated results. The top 200 are drawn from the screened candidates, with ties broken alphabetically by owner/repository. Search terms and indexing can miss projects.
+
+Mac labels indicate that a repository description or README documents Mac use. This includes early previews and experimental ports. We did not install the apps. Missing labels mean unconfirmed. Use the macOS reviewer filter to restrict sentiment to people reporting Mac use.
+
 ## Methodology
 
 **Positive share** is the number of positive opinions divided by all scored opinions for the selected projects and filters. We count one opinion per GitHub account per project. A direct review takes precedence over an imported opinion from the same account. Select a bar for the original sources and use the source filter to compare groups separately.
@@ -29,7 +35,7 @@ The five-point average and willingness to use the product again use direct respo
 
 [Source notes](docs/notes.json) are short paraphrases of public reports, requests and discussions. A report may concern an older release or a resolved issue. Follow its link for updates. To suggest a source, open an issue with the exact repository, original URL, date and what the author actually tried. Clearly label demos, secondhand claims and affiliations. We welcome positive and negative results.
 
-The [project list](docs/projects.json) draws on [Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives), [OpenSkydive’s directory](https://openskydive.ai/which-openskydive/) and [SuperSkydive](https://superskydive.ai/projects). To add a project, propose its canonical owner/repository in an issue or edit the list and run `python3 build.py form`. This is an independent community project.
+The [project list](docs/projects.json) draws on [Awesome Skydive Alternatives](https://github.com/manuelpaulo/awesome-skydive-alternatives), [OpenSkydive’s directory](https://openskydive.ai/which-openskydive/) and [SuperSkydive](https://superskydive.ai/projects). To add a project, propose its canonical owner/repository in an issue or update the project list and ranked catalog together and run `python3 build.py form`. This is an independent community project.
 
 ## Run locally
 

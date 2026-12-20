@@ -79,3 +79,6 @@ nav{flex-wrap:wrap;padding:12px 16px;gap:10px 16px}nav a{font-size:14px}.brand{f
 .axis,summary{gap:6px}.axis{font-size:11px}.card{padding:14px 10px}.label b,.label small{font-size:12px}.track>div{font-size:11px}.track small{font-size:12px}.total{font-size:14px}.panel,article{padding:12px 4px}.links{font-size:14px}#legend{gap:12px;font-size:13px}
 }
 @media(min-width:861px) and (max-width:1030px){.filters{flex-wrap:wrap}.filters input{flex-basis:100%}}
+.meta{color:#08695f!important;font-weight:600;font-size:12px!important;margin-top:3px!important}
+.links{flex-wrap:wrap}
+@media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.tabs button{padding:10px 0}#legend{flex-wrap:wrap}.filters select{padding-left:7px;font-size:14px}}
