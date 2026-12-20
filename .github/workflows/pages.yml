@@ -1,0 +1,36 @@
+name: Publish reviews
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened, edited, deleted, transferred, labeled, unlabeled, reopened, closed]
+  schedule:
+    - cron: '24 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 test.py && node score.test.js
+      - run: python3 build.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5
+        id: release
