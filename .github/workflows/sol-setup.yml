@@ -1,0 +1,41 @@
+name: Sol integration checks
+on:
+  workflow_dispatch:
+    inputs:
+      check_environment:
+        description: Check for OPENAI_API_KEY after owner approval (no API calls)
+        required: true
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  offline:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Test Batch formatting and transport with synthetic data only
+        run: python3 -I -m unittest discover -s analysis -p 'test_*.py'
+  key-presence:
+    if: inputs.check_environment && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    needs: offline
+    environment: sentiment-analysis
+    permissions: {}
+    timeout-minutes: 2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify presence only
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [[ -z "$OPENAI_API_KEY" ]]; then
+            echo "::error::Add OPENAI_API_KEY under the sentiment-analysis environment."
+            exit 1
+          fi
+          echo "Environment secret is present. No credential validation or API call was performed."
