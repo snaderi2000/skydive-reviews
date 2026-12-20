@@ -39,9 +39,9 @@ h2{font-size:23px;letter-spacing:-.7px}
 #switch button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #1a324522}
 #legend{margin:18px 0 6px;font-size:14px;font-weight:560}
 #legend span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
-.Finished,#legend span:first-child:before{background:#087a69;color:white}
+.Positive,#legend span:first-child:before{background:#087a69;color:white}
 .Mixed,#legend span:nth-child(2):before{background:#f5bc5e;color:#3f3218}
-.Blocked,#legend span:last-child:before{background:#c4514a;color:white}
+.Negative,#legend span:last-child:before{background:#c4514a;color:white}
 #warning{font-size:14px;color:var(--muted);margin-bottom:18px}
 .axis,summary{display:grid;grid-template-columns:var(--columns);gap:14px;align-items:center}
 .axis{font-size:13px;font-weight:600;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--rule)}

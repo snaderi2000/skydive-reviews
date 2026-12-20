@@ -1,27 +1,27 @@
 # Skydive Reviews
 
-Which open-source desktop agents would you actually use again? Compare firsthand reports from people who attempted a real task, including those who never got past setup.
+How satisfied are people with open-source Skydive alternatives? Compare direct ratings and opinions expressed in the projects’ own GitHub discussions.
 
 **[Explore the site](https://snaderi2000.github.io/skydive-reviews/)** · **[Write a review](https://github.com/snaderi2000/skydive-reviews/issues/new?template=review.yml)** · [Browse public reviews](https://github.com/snaderi2000/skydive-reviews/issues?q=is%3Aissue%20label%3Areview) · [Read community reports](docs/notes.json)
 
 ## Methodology
 
-The chart shows **reported task outcomes**. Each GitHub account contributes one report per project. Select a bar to inspect the original evidence. Use the source filter to compare the two samples separately.
+**Positive share** is the number of positive opinions divided by all scored opinions for the selected projects and filters. We count one opinion per GitHub account per project. A direct review takes precedence over an imported opinion from the same account. Select a bar for the original sources and use the source filter to compare groups separately.
 
-| Outcome | Rule |
-| --- | --- |
-| Finished | The user achieved the stated goal, including a confirmed fix or successful workaround. |
-| Mixed | Only part worked, or the user reported different outcomes across modes or attempts. |
-| Blocked | The goal was not reached, including a failed installation. |
+| Sentiment | Direct satisfaction rating | Project issues and comments |
+| --- | --- | --- |
+| Positive | 4 or 5 out of 5 | Expresses satisfaction or praise for the product in use |
+| Mixed or neutral | 3 out of 5 | Expresses both appreciation and criticism |
+| Negative | 1 or 2 out of 5 | Expresses dissatisfaction or frustration with the experience |
 
-**Finished share** = finished reports / (finished + mixed + blocked reports). Counts are the default because one success in one report is weak evidence. We order by report volume. This is a descriptive sample, not a performance ranking. GitHub issues overrepresent problems, versions and tasks differ, and neither sample represents all users.
+We classify the author's language about the product or a feature. A technical failure alone does not establish dissatisfaction. Successful task completion alone does not establish satisfaction. We omit ambiguous statements, promotional material, generic thanks and opinions without evidence of use. When available, linked follow-ups clarify how an opinion changed. These are interpretations of public statements, not star ratings assigned to GitHub users.
 
-**Would choose again** uses only explicit Yes answers divided by all eligible direct reviews, including No and Unsure. Repeat use is reported separately. We never infer a preference from a bug report.
+The five-point average and willingness to use the product again use direct responses only. Task outcomes never determine sentiment. The chart defaults to percentages with sample sizes and sorts by volume. One opinion can produce 100%. GitHub issues skew toward problems and the sample is too small for a reliable product ranking.
 
 ### Sources and deduplication
 
 * [Direct survey](https://github.com/snaderi2000/skydive-reviews/issues/new?template=review.yml). Report your most recent attempt within 30 days. One account per person, please. The newest valid issue updated within 90 days per account and project takes precedence over any imported report from that account for the project. Updates to an issue refresh this window. Disclosed affiliates are excluded from both sources. GitHub Actions refreshes the site after issue changes and daily.
-* [GitHub sample](docs/github.json). On December 20, 2026 we sampled public issues and comments through the GitHub API, checking up to 100 recent issues and 100 comments per repository plus selected follow-ups. We selected concrete attempts or confirmations of a fix, checked follow-ups for changed outcomes, paraphrased the experience and linked to the evidence. We omitted known repository members, owners, contributors, collaborators and bots based on GitHub metadata. Authorship, affiliation and actual use are not independently verified. This is a curated snapshot, not a complete scrape or a live status report. Imported reports stay dated until reviewed or replaced.
+* [GitHub sample](docs/github.json). On December 20, 2026 we sampled public issues and comments through the GitHub API, checking issues, comments, searches for opinion language and selected follow-ups. We paraphrased firsthand feedback and linked to the original sources. We omitted known repository members, owners, contributors, collaborators and bots based on GitHub metadata. Authorship, affiliation and actual use are not independently verified. This is a curated snapshot, not a complete scrape or a live status report. Imported reports stay dated until reviewed or replaced.
 * Both sources use the public numeric GitHub account ID for matching. We deduplicate before filtering, with the latest imported report by date used when no direct review qualifies. No stars, benchmarks, feature requests or secondhand anecdotes count. Other discussions appear separately.
 * Public issues include your username. Please omit sensitive details. Edit your issue to update it or remove the confirmation to withdraw it. Closed reviews still count. Maintainers can label invalid entries **excluded**. To correct or remove a sourced report, [open an issue](https://github.com/snaderi2000/skydive-reviews/issues/new) with its link.
 

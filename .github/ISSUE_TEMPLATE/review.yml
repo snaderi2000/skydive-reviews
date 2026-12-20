@@ -1,5 +1,5 @@
 name: "Review a project"
-description: "Share a real task, including unsuccessful setup."
+description: "Rate your experience with an open-source Skydive project."
 title: "[Review] "
 labels:
   - "review"
@@ -64,6 +64,7 @@ body:
     attributes:
       label: "Task"
       options:
+        - "General"
         - "Browsing"
         - "Coding"
         - "Documents and data"
@@ -79,6 +80,18 @@ body:
     attributes:
       label: "Version and model"
       description: "Include the version and model if known, or enter Unknown."
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    attributes:
+      label: "Overall, how satisfied are you with this product?"
+      options:
+        - "5 - Very satisfied"
+        - "4 - Satisfied"
+        - "3 - Neutral"
+        - "2 - Dissatisfied"
+        - "1 - Very dissatisfied"
     validations:
       required: true
   -
@@ -117,7 +130,7 @@ body:
     type: "textarea"
     attributes:
       label: "What happened?"
-      description: "Describe your latest real task and the result in 15 to 700 characters. Include any intervention or setup failure. No private information."
+      description: "What did you like or dislike about using this product? Describe your latest experience in 15 to 700 characters. Include any intervention or setup failure. No private information."
     validations:
       required: true
   -

@@ -8,12 +8,13 @@ projects = json.loads(Path('docs/projects.json').read_text())
 fields = {
     'Project': projects,
     'Platform': ['macOS','Windows','Linux','Android','Other'],
-    'Task': ['Browsing','Coding','Documents and data','Creative work','Setup','Voice','Desktop automation','Other'],
+    'Task': ['General','Browsing','Coding','Documents and data','Creative work','Setup','Voice','Desktop automation','Other'],
     'Version and model': 'Include the version and model if known, or enter Unknown.',
+    'Overall, how satisfied are you with this product?': ['5 - Very satisfied','4 - Satisfied','3 - Neutral','2 - Dissatisfied','1 - Very dissatisfied'],
     'Outcome': ['Finished unaided','Finished with help','Partly worked','Did not finish','Setup failed'],
     'Would you choose it again over your usual method for this task?': ['Yes','Unsure','No'],
     'Used on another day for a real task?': ['Yes','No','Too early to tell'],
-    'What happened?': 'Describe your latest real task and the result in 15 to 700 characters. Include any intervention or setup failure. No private information.',
+    'What happened?': 'What did you like or dislike about using this product? Describe your latest experience in 15 to 700 characters. Include any intervention or setup failure. No private information.',
     'Affiliation': ['Independent user','Contributor, employee or other affiliate'],
 }
 confirm = 'I personally attempted this within the past 30 days and agree to publish this report.'
@@ -35,7 +36,7 @@ def form():
         kind = 'dropdown' if dropdown else ('textarea' if name=='What happened?' else 'input')
         body.append({'type':kind,'attributes':{'label':name,**opts},'validations':{'required':True}})
     body.append({'type':'checkboxes','attributes':{'label':'Confirmation','options':[{'label':confirm,'required':True}]}})
-    obj = {'name':'Review a project','description':'Share a real task, including unsuccessful setup.','title':'[Review] ','labels':['review'],'body':body}
+    obj = {'name':'Review a project','description':'Rate your experience with an open-source Skydive project.','title':'[Review] ','labels':['review'],'body':body}
     Path('.github/ISSUE_TEMPLATE/review.yml').write_text('\n'.join(yaml_lines(obj))+'\n')
 
 def export(issues,now):
@@ -55,10 +56,10 @@ def export(issues,now):
             continue
         if any(a not in opts for a,opts in zip(answers,fields.values()) if isinstance(opts,list)):
             continue
-        repo,os,task,setup,outcome,again,repeat,detail,role = answers
+        repo,os,task,setup,rating,outcome,again,repeat,detail,role = answers
         if not 15<=len(detail)<=700 or not 1<=len(setup)<=140 or detail=='_No response_':
             continue
-        result[(x['user']['id'],repo)] = dict(account=x["user"]["id"],repo=repo,os=os,task=task,setup=setup,outcome=outcome,again=again,repeat=repeat,detail=detail,independent=role=='Independent user',number=x['number'],date=x['updated_at'][:10])
+        result[(x['user']['id'],repo)] = dict(rating=int(rating[0]),account=x["user"]["id"],repo=repo,os=os,task=task,setup=setup,outcome=outcome,again=again,repeat=repeat,detail=detail,independent=role=='Independent user',number=x['number'],date=x['updated_at'][:10])
     return sorted(result.values(),key=lambda row:row['date'],reverse=True)
 
 if __name__=='__main__':

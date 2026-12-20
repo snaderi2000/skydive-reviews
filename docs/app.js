@@ -1,6 +1,6 @@
 const el=id=>document.getElementById(id)
 const root='https://github.com/snaderi2000/skydive-reviews'
-const kinds=['Finished','Mixed','Blocked']
+const kinds=['Positive','Mixed','Negative']
 function node(tag,parent,text,cls){
  const n=document.createElement(tag)
  if(text!=null)n.textContent=text
@@ -13,7 +13,7 @@ function link(parent,title,url,cls){
  n.href=url
  return n
 }
-let projects,notes,rows,mode='overview',shares=false
+let projects,notes,rows,mode='overview',shares=true
 const sources=['source','platform','task']
 function options(id,values,title){
  el(id).replaceChildren(new Option(title,''),...values.map(v=>new Option(v,v)))
@@ -23,7 +23,7 @@ function selectMode(id){
  for(const k of ['overview','all','notes'])el(k).setAttribute('aria-pressed',String(k===mode))
  const other=mode==='notes'
  for(const k of [...sources,'sort','legend','switch','warning','more'])el(k).hidden=other
- el('title').textContent=other?'Other discussions':'Reported outcomes'
+ el('title').textContent=other?'Other discussions':'User sentiment'
  el('query').placeholder=other?'Search discussions':'Search project or owner'
  render()
 }
@@ -36,10 +36,10 @@ function stats(data){
  const s=score(data),container=el('stats')
  container.replaceChildren()
  for(const [name,num,sub] of [
-   ['Projects tracked',projects.length,new Set(data.map(x=>x.repo)).size+' with matching reports'],
-   ['Reports',s.n,s.direct+' direct · '+(s.n-s.direct)+' GitHub'],
-   ['Finished',s.counts[0],s.n?Math.round(100*s.share)+'% of reports':'No matching reports'],
-   ['Would choose again',s.direct?s.again+' / '+s.direct:'—',s.direct?'Direct reviews only':'Awaiting direct reviews']
+   ['Projects tracked',projects.length,new Set(data.map(x=>x.repo)).size+' with matching opinions'],
+   ['Opinions',s.n,s.direct+' direct · '+(s.n-s.direct)+' GitHub'],
+   ['Positive share',s.n?Math.round(100*s.share)+'%':'—',s.counts[0]+' of '+s.n+' opinions'],
+   ['Direct satisfaction',s.direct?(data.filter(x=>x.source==='Direct').reduce((sum,x)=>sum+x.rating,0)/s.direct).toFixed(1)+' / 5':'—',s.direct?'Average survey rating':'Awaiting direct ratings']
  ]){
    const box=node('div',container)
    node('span',box,name)
@@ -52,18 +52,19 @@ function panel(parent,x){
  const head=node('div',p,null,'links')
  link(head,'View repository','https://github.com/'+x.repo)
  link(head,'Write a review',root+'/issues/new?template=review.yml&title='+encodeURIComponent('[Review] '+x.repo))
- if(!x.n)node('p',p,'No matching reviews yet.')
+ if(!x.n)node('p',p,'No matching opinions yet.')
  else{
-  node('p',p,x.counts.map((n,i)=>n+' '+kinds[i].toLowerCase()).join(' · ')+' · '+x.direct+' direct · '+(x.n-x.direct)+' GitHub')
+  node('p',p,x.counts.map((n,i)=>n+' '+(i===1?'mixed or neutral':kinds[i].toLowerCase())).join(' · ')+' · '+x.direct+' direct · '+(x.n-x.direct)+' GitHub')
   if(x.direct)node('p',p,x.again+' of '+x.direct+' direct reviewers would choose it again. '+x.repeat+' reported using it on another day.')
  }
  for(const v of x.reviews){
   const a=node('article',p)
-  node('b',a,v.status,'tag '+v.status)
+  node('b',a,(v.rating===3?'Neutral':v.status),'tag '+v.status)
   node('span',a,[v.source,v.date,v.os,v.task].join(' · '))
-  if(v.source==='Direct')node('p',a,[v.setup,v.outcome,'Choose again? '+v.again].join(' · '))
+  if(v.source==='Direct')node('p',a,[v.rating+'/5',v.setup,v.outcome,'Choose again? '+v.again].join(' · '))
   node('p',a,v.detail)
-  link(a,v.source==='Direct'?'Read direct review':'Read GitHub report',v.url)
+  link(a,v.source==='Direct'?'Read direct review':'Read GitHub opinion',v.url)
+  if(v.followup)link(a,'Author follow-up',v.followup,'note')
  }
  for(const v of notes.filter(v=>v.repo===x.repo))link(p,'Unscored discussion · '+v.topic,v.url,'note')
 }
@@ -93,15 +94,15 @@ function render(){
   return {repo,reviews,...score(reviews)}
  }).filter(x=>mode==='all'||x.n).sort((a,b)=>b.n-a.n||a.repo.localeCompare(b.repo))
  const order=el('sort').value
- if(order==='Finished share')list.sort((a,b)=>(b.share??-1)-(a.share??-1))
+ if(order==='Positive share')list.sort((a,b)=>(b.share??-1)-(a.share??-1))
  if(order==='Project name')list.sort((a,b)=>a.repo.split('/')[1].localeCompare(b.repo.split('/')[1]))
- el('status').textContent=list.length+' projects · '+data.length+' reports · Sorted by '+order.toLowerCase()
+ el('status').textContent=list.length+' projects · '+data.length+' opinions · Sorted by '+order.toLowerCase()
  el('counts').setAttribute('aria-pressed',String(!shares))
  el('shares').setAttribute('aria-pressed',String(shares))
  el('more').textContent=mode==='all'?'Show reviewed projects':'Show all projects'
- el('caption').textContent=shares?'Each bar totals 100%. Small samples can be misleading.':'Bar length shows the number of reports. Each report counts once.'
+ el('caption').textContent=shares?'Each bar totals 100%. Small samples can be misleading.':'Bar length shows the number of opinions. Each account counts once per project.'
  if(!list.length){
-  node('p',result,'No reports match these filters. Try a different source or view all projects.','empty')
+  node('p',result,'No opinions match these filters. Try a different source or view all projects.','empty')
   return
  }
  const max=Math.max(1,...list.map(x=>x.n)),step=Math.max(1,Math.ceil(max/6)),end=Math.ceil(max/step)*step
@@ -119,7 +120,7 @@ function render(){
   node('b',label,name)
   node('small',label,owner)
   const track=node('div',bar,null,'track')
-  if(!x.n)node('small',track,'No reports')
+  if(!x.n)node('small',track,'No opinions')
   else for(const [i,n] of x.counts.entries()){
     if(!n)continue
     const width=100*n/(shares?x.n:end)
@@ -128,7 +129,7 @@ function render(){
     v.title=kinds[i]+': '+n+' of '+x.n
   }
   node('b',bar,x.n||'—','total')
-  bar.setAttribute('aria-label',x.repo+', '+x.n+' reports, '+x.counts.map((n,i)=>n+' '+kinds[i]).join(', '))
+  bar.setAttribute('aria-label',x.repo+', '+x.n+' opinions, '+x.counts.map((n,i)=>n+' '+kinds[i]).join(', '))
   panel(box,x)
  }
 }
@@ -141,7 +142,7 @@ Promise.all(['projects','notes','github','reviews'].map(async file=>{
  notes=context
  rows=combine(imports,direct)
  options('platform',['Android','Linux','macOS','Windows','Other'],'All platforms')
- options('task',['Browsing','Coding','Creative work','Desktop automation','Documents and data','Setup','Voice','Other'],'All tasks')
+ options('task',['General','Browsing','Coding','Creative work','Desktop automation','Documents and data','Setup','Voice','Other'],'All tasks')
  for(const id of ['overview','all','notes'])el(id).onclick=()=>selectMode(id)
  for(const id of ['query','sort',...sources])el(id).oninput=render
  el('reset').onclick=reset
