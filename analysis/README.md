@@ -12,4 +12,4 @@ Environment protection applies to jobs referencing that environment. Inspect cha
 
 ## Before enabling analysis
 
-Agree on the sentiment rubric, sample, spend limit, data redaction and retention. Require a separate decision before connecting live submission. Validate evidence and review results before publishing. Keep any raw inputs and results outside the static site and Git history.
+Use the [v1.0 scoring method](SATISFACTION.md). Confirm the pilot sample, spend limit, data redaction and retention. Require a separate decision before connecting live submission. Validate evidence and review results before publishing. Keep any raw inputs and results outside the static site and Git history.

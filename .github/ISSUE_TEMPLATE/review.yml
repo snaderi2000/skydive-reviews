@@ -7,7 +7,7 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "Your answers and GitHub username are public. One review per account per project. Edit your previous issue to update it. Keep the [Review] prefix."
+      value: "Your answers and GitHub username are public. One review per account per project. Edits keep the original date. Submit a new review after a fresh attempt to replace the previous one. Keep the [Review] prefix."
   -
     type: "dropdown"
     attributes:

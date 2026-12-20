@@ -29,7 +29,7 @@ def yaml_lines(obj, indent=0):
             yield prefix+' '+json.dumps(value)
 
 def form():
-    body = [{'type':'markdown','attributes':{'value':'Your answers and GitHub username are public. One review per account per project. Edit your previous issue to update it. Keep the [Review] prefix.'}}]
+    body = [{'type':'markdown','attributes':{'value':'Your answers and GitHub username are public. One review per account per project. Edits keep the original date. Submit a new review after a fresh attempt to replace the previous one. Keep the [Review] prefix.'}}]
     for name, choices in fields.items():
         dropdown = isinstance(choices, list)
         opts = {'options':choices} if dropdown else {'description':choices}
@@ -41,11 +41,11 @@ def form():
 
 def export(issues,now):
     result = {}
-    for x in sorted(issues,key=lambda i:(i['updated_at'],i['number'])):
+    for x in sorted(issues,key=lambda i:(i['created_at'],i['number'])):
         labels = {v['name'] for v in x['labels']}
         if 'pull_request' in x or 'review' not in labels or 'excluded' in labels or not x.get('user') or x['user']['type']!='User':
             continue
-        if datetime.fromisoformat(x['updated_at']) < now-timedelta(days=90):
+        if not 0 <= (now.date()-datetime.fromisoformat(x['created_at']).date()).days < 90:
             continue
         parts = ('\n'+(x['body'] or '').replace('\r','')).split('\n### ')[1:]
         pairs = [p.partition('\n') for p in parts]
@@ -59,7 +59,7 @@ def export(issues,now):
         repo,os,task,setup,rating,outcome,again,repeat,detail,role = answers
         if not 15<=len(detail)<=700 or not 1<=len(setup)<=140 or detail=='_No response_':
             continue
-        result[(x['user']['id'],repo)] = dict(rating=int(rating[0]),account=x["user"]["id"],repo=repo,os=os,task=task,setup=setup,outcome=outcome,again=again,repeat=repeat,detail=detail,independent=role=='Independent user',number=x['number'],date=x['updated_at'][:10])
+        result[(x['user']['id'],repo)] = dict(rating=int(rating[0]),account=x["user"]["id"],repo=repo,os=os,task=task,setup=setup,outcome=outcome,again=again,repeat=repeat,detail=detail,independent=role=='Independent user',number=x['number'],date=x['created_at'][:10],timestamp=x['created_at'])
     return sorted(result.values(),key=lambda row:row['date'],reverse=True)
 
 if __name__=='__main__':

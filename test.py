@@ -4,7 +4,7 @@ def issue(number,author=1,**changes):
     values={k:(v[0] if isinstance(v,list) else 'A test of the local parser') for k,v in fields.items()}
     values.update(changes)
     body=''.join(f'### {k}\n\n{v}\n\n' for k,v in values.items())+'### Confirmation\n\n- [x] '+confirm
-    return dict(number=number,user=dict(id=author,type='User'),labels=[dict(name='review')],updated_at=now.isoformat(),body=body)
+    return dict(number=number,user=dict(id=author,type='User'),labels=[dict(name='review')],created_at=now.isoformat(),updated_at=now.isoformat(),body=body)
 assert len(export([issue(1),issue(2),issue(3,2)],now))==2
 assert export([issue(1),issue(2,Outcome='Setup failed')],now)[0]['outcome']=='Setup failed'
 assert not export([issue(1,Project='fake'),issue(2,Outcome='wrong'),issue(3)|dict(body=''),issue(4)|dict(labels=[dict(name='review'),dict(name='excluded')])],now)
@@ -23,3 +23,6 @@ catalog=json.loads(Path('docs/catalog.json').read_text())
 assert len(projects)==len(catalog)==200 and set(projects)==set(catalog)
 assert all(type(v['mac']) is bool and v['stars']>=0 for v in catalog.values())
 assert list(v['stars'] for v in catalog.values())==sorted((v['stars'] for v in catalog.values()),reverse=True)
+# Comments, labeling and edits cannot extend an old issue's eligibility.
+assert not export([issue(2)|dict(created_at=(now-timedelta(days=90)).isoformat())],now)
+assert export([issue(2)|dict(created_at=(now-timedelta(days=89)).isoformat())],now)

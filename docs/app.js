@@ -48,8 +48,18 @@ function stats(data){
    node('small',box,sub)
  }
 }
+function points(v){return v===null?'—':v.toFixed(1)}
+function headline(s){
+ if(el('source').value)return 'Single source view'
+ if(s.overall===null)return 'Unranked · '+s.n+'/5 direct'
+ return points(s.overall)+'/100 · '+s.kind+(s.provisional?' · Provisional':'')
+}
 function panel(parent,x){
  const p=node('div',parent,null,'panel')
+ const s=x.satisfaction
+ node('b',p,'Satisfaction · '+headline(s))
+ node('p',p,'Direct '+points(s.d)+' / 100 (n='+s.n+') · GitHub '+points(s.g)+' / 100 (n='+s.m+')')
+ if(x.n>s.n+s.m)node('p',p,'The chart includes opinions that have no eligible product rating in the last 90 days.')
  const head=node('div',p,null,'links')
  link(head,'View repository','https://github.com/'+x.repo)
  if(catalog[x.repo].mac)link(head,'Mac documentation','https://github.com/'+x.repo+'#readme')
@@ -61,7 +71,7 @@ function panel(parent,x){
  }
  for(const v of x.reviews){
   const a=node('article',p)
-  node('b',a,(v.rating===3?'Neutral':v.status),'tag '+v.status)
+  node('b',a,(v.source==='Direct'&&v.rating===3?'Neutral':v.status),'tag '+v.status)
   node('span',a,[v.source,v.date,v.os,v.task].join(' · '))
   if(v.source==='Direct')node('p',a,[v.rating+'/5',v.setup,v.outcome,'Choose again? '+v.again].join(' · '))
   node('p',a,v.detail)
@@ -94,7 +104,7 @@ function render(){
  stats(data)
  let list=projects.filter(allowed).map(repo=>{
   const reviews=data.filter(x=>x.repo===repo)
-  return {repo,reviews,...score(reviews)}
+  return {repo,reviews,satisfaction:satisfaction(reviews),...score(reviews)}
  }).filter(x=>(mode!=='overview'&&!src&&!os&&!task)||x.n).sort((a,b)=>b.n-a.n||a.repo.localeCompare(b.repo))
  const order=el('sort').value
  if(order==='GitHub stars')list.sort((a,b)=>catalog[b.repo].stars-catalog[a.repo].stars||a.repo.toLowerCase().localeCompare(b.repo.toLowerCase()))
@@ -125,6 +135,7 @@ function render(){
   node('small',label,owner)
   const info=catalog[x.repo]
   node('small',label,'★ '+info.stars.toLocaleString('en-US')+(info.mac?'  ·  Mac':''),'meta')
+  if(x.n)node('small',label,headline(x.satisfaction))
   const track=node('div',bar,null,'track')
   if(!x.n)node('small',track,'No opinions yet')
   else for(const [i,n] of x.counts.entries()){
@@ -135,7 +146,7 @@ function render(){
     v.title=kinds[i]+': '+n+' of '+x.n
   }
   node('b',bar,x.n||'—','total')
-  bar.setAttribute('aria-label',x.repo+', '+x.n+' opinions, '+x.counts.map((n,i)=>n+' '+kinds[i]).join(', '))
+  bar.setAttribute('aria-label',x.repo+', '+headline(x.satisfaction)+', '+x.n+' opinions, '+x.counts.map((n,i)=>n+' '+kinds[i]).join(', '))
   panel(box,x)
  }
 }
