@@ -1,0 +1,61 @@
+"""Create a GitHub issue form and export a minimal public dataset."""
+import json, subprocess, sys
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+
+REPO = 'snaderi2000/skydive-reviews'
+projects = json.loads(Path('docs/projects.json').read_text())
+fields = {
+    'Project': projects,
+    'Platform': ['macOS','Windows','Linux','Other'],
+    'Task': ['Browsing','Coding','Documents and data','Creative work','Desktop automation','Other'],
+    'Version and model': 'Include the version and model if known, or enter Unknown.',
+    'Outcome': ['Finished unaided','Finished with help','Did not finish','Setup failed'],
+    'Would you choose it again over your usual method for this task?': ['Yes','Unsure','No'],
+    'Used on another day for a real task?': ['Yes','No','Too early to tell'],
+    'What happened?': 'Describe your latest real task and the result in 15 to 700 characters. Include any intervention or setup failure. No private information.',
+    'Affiliation': ['Independent user','Contributor, employee or other affiliate'],
+}
+confirm = 'I personally attempted this within the past 30 days and agree to publish this report.'
+def form():
+    body = [{'type':'markdown','attributes':{'value':'Your answers and GitHub username are public. One review per account per project. Edit your previous issue to update it. Keep the [Review] prefix.'}}]
+    for name, choices in fields.items():
+        dropdown = isinstance(choices, list)
+        opts = {'options':choices} if dropdown else {'description':choices}
+        kind = 'dropdown' if dropdown else ('textarea' if name=='What happened?' else 'input')
+        body.append({'type':kind,'attributes':{'label':name,**opts},'validations':{'required':True}})
+    body.append({'type':'checkboxes','attributes':{'label':'Confirmation','options':[{'label':confirm,'required':True}]}})
+    obj = {'name':'Review a project','description':'Share a real task, including unsuccessful setup.','title':'[Review] ','labels':['review'],'body':body}
+    Path('.github/ISSUE_TEMPLATE/review.yml').write_text(json.dumps(obj,indent=2)+'\n')
+
+def export(issues,now):
+    result = {}
+    for x in sorted(issues,key=lambda i:(i['updated_at'],i['number'])):
+        labels = {v['name'] for v in x['labels']}
+        if 'pull_request' in x or 'review' not in labels or 'excluded' in labels or not x.get('user') or x['user']['type']!='User':
+            continue
+        if datetime.fromisoformat(x['updated_at']) < now-timedelta(days=90):
+            continue
+        parts = ('\n'+(x['body'] or '').replace('\r','')).split('\n### ')[1:]
+        pairs = [p.partition('\n') for p in parts]
+        if [a for a,_,v in pairs] != [*fields,'Confirmation']:
+            continue
+        *answers,check = [v.strip() for a,_,v in pairs]
+        if check.lower() != '- [x] '+confirm.lower():
+            continue
+        if any(a not in opts for a,opts in zip(answers,fields.values()) if isinstance(opts,list)):
+            continue
+        repo,os,task,setup,outcome,again,repeat,detail,role = answers
+        if not 15<=len(detail)<=700 or not 1<=len(setup)<=140 or detail=='_No response_':
+            continue
+        result[(x['user']['id'],repo)] = dict(repo=repo,os=os,task=task,setup=setup,outcome=outcome,again=again,repeat=repeat,detail=detail,independent=role=='Independent user',number=x['number'],date=x['updated_at'][:10])
+    return sorted(result.values(),key=lambda row:row['date'],reverse=True)
+
+if __name__=='__main__':
+    if sys.argv[1:]==['form']:
+        form()
+    else:
+        pages = json.loads(subprocess.check_output(['gh','api','--paginate','--slurp',f'repos/{REPO}/issues?state=all&labels=review&per_page=100']))
+        rows = export([x for page in pages for x in page],datetime.now(timezone.utc))
+        Path('docs/reviews.json').write_text(json.dumps(rows))
+        print(len(rows),'valid reports')
