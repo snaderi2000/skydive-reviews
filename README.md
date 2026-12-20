@@ -34,3 +34,9 @@ The [project list](docs/projects.json) draws on [Awesome Skydive Alternatives](h
 ## Run locally
 
 Use Python 3.11+ and GitHub CLI. Run `python3 test.py` and `node score.test.js`, then `python3 build.py` with authenticated GitHub CLI access and `python3 -m http.server --directory docs`. No API keys are shipped to the browser.
+
+### Refresh GitHub candidates
+
+Run `python3 collect.py lymvista/DeskDive` to list candidate source links, or omit the project to check the directory. This reads up to 100 recent issue entries and 100 recent comments per repository using GitHub CLI. It skips pull requests, known links, bots and accounts with a listed project role. The output is for editorial review only. No model or paid API is required.
+
+Before including an account, read the full thread and later retests, confirm a firsthand user experience, check affiliation and duplicate reports, then add a short paraphrase with the original permalink and public account ID to `docs/github.json`. Keep ambiguous requests in `docs/notes.json` instead. Run the tests before submitting a change.

@@ -22,12 +22,13 @@ function selectMode(id){
  mode=id
  for(const k of ['overview','all','notes'])el(k).setAttribute('aria-pressed',String(k===mode))
  const other=mode==='notes'
- for(const k of [...sources,'legend','switch','warning','more'])el(k).hidden=other
+ for(const k of [...sources,'sort','legend','switch','warning','more'])el(k).hidden=other
  el('title').textContent=other?'Other discussions':'Reported outcomes'
  el('query').placeholder=other?'Search discussions':'Search project or owner'
  render()
 }
 function reset(){
+ el('sort').selectedIndex=0
  for(const id of ['query',...sources])el(id).value=''
  render()
 }
@@ -91,7 +92,10 @@ function render(){
   const reviews=data.filter(x=>x.repo===repo)
   return {repo,reviews,...score(reviews)}
  }).filter(x=>mode==='all'||x.n).sort((a,b)=>b.n-a.n||a.repo.localeCompare(b.repo))
- el('status').textContent=list.length+' projects · '+data.length+' reports · Sorted by report count'
+ const order=el('sort').value
+ if(order==='Finished share')list.sort((a,b)=>(b.share??-1)-(a.share??-1))
+ if(order==='Project name')list.sort((a,b)=>a.repo.split('/')[1].localeCompare(b.repo.split('/')[1]))
+ el('status').textContent=list.length+' projects · '+data.length+' reports · Sorted by '+order.toLowerCase()
  el('counts').setAttribute('aria-pressed',String(!shares))
  el('shares').setAttribute('aria-pressed',String(shares))
  el('more').textContent=mode==='all'?'Show reviewed projects':'Show all projects'
@@ -139,7 +143,7 @@ Promise.all(['projects','notes','github','reviews'].map(async file=>{
  options('platform',['Android','Linux','macOS','Windows','Other'],'All platforms')
  options('task',['Browsing','Coding','Creative work','Desktop automation','Documents and data','Setup','Voice','Other'],'All tasks')
  for(const id of ['overview','all','notes'])el(id).onclick=()=>selectMode(id)
- for(const id of ['query',...sources])el(id).oninput=render
+ for(const id of ['query','sort',...sources])el(id).oninput=render
  el('reset').onclick=reset
  el('more').onclick=()=>{selectMode(mode==='all'?'overview':'all');el('title').scrollIntoView()}
  for(const id of ['counts','shares'])el(id).onclick=()=>{shares=id==='shares';render()}
