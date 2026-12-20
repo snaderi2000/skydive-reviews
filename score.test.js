@@ -1,7 +1,13 @@
-const score=require('./docs/score'),assert=require('node:assert/strict')
-const a={independent:true,outcome:'Finished unaided',again:'Yes',repeat:'Yes'}
-assert.equal(score([a]).percent,null)
-const s=score([a,a,{...a,outcome:'Finished with help'},{...a,outcome:'Setup failed'},{...a,again:'No'},{...a,independent:false}])
-assert.deepEqual(s,{n:5,wins:3,percent:60,bounds:[23,88],unaided:3,repeat:5,failed:1})
-assert.equal(score([]).n,0)
-console.log('Score tests passed')
+const {score,combine}=require('./docs/score'),assert=require('node:assert/strict')
+const sample=require('./docs/github.json')
+assert.equal(combine(sample,[]).length,sample.length)
+const a={...sample[0],status:'Blocked'}
+const b={...a,independent:true,outcome:'Finished with help',again:'Yes',repeat:'Yes',number:1}
+const merged=combine([a,a],[b,{...b,account:99,outcome:'Partly worked'},{...b,account:100,outcome:'Setup failed'}])
+assert.equal(merged.length,3)
+assert.deepEqual(score(merged).counts,[1,1,1])
+assert.equal(score(merged).share,1/3)
+assert.equal(score(combine([a],[{...b,independent:false}])).n,0)
+assert.equal(score([]).share,null)
+assert.equal(score(combine(sample,[])).direct,0)
+console.log(score(combine(sample,[])))

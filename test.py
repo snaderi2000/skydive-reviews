@@ -12,3 +12,8 @@ assert not export([issue(1)],now+timedelta(days=91))
 assert not export([issue(1,Affiliation=fields['Affiliation'][1])],now)[0]['independent']
 assert all(x['repo'] in projects and x['url'].startswith('https://') for x in json.loads(Path('docs/notes.json').read_text()))
 print('Review parser tests passed')
+for x in json.loads(Path('docs/github.json').read_text()):
+    assert x['repo'] in projects and x['url'].startswith('https://github.com/'+x['repo']+'/issues/')
+    assert x['status'] in ('Finished','Mixed','Blocked') and isinstance(x['account'],int)
+    assert x['os'] in fields['Platform'] and x['task'] in fields['Task']
+print('GitHub sources passed')

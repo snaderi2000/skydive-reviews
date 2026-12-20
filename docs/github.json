@@ -1,0 +1,292 @@
+[
+  {
+    "repo": "Abhishek764/opensky",
+    "account": 63905783,
+    "url": "https://github.com/Abhishek764/opensky/issues/21",
+    "date": "2026-12-16",
+    "status": "Blocked",
+    "os": "Windows",
+    "task": "Desktop automation",
+    "detail": "On Windows, the agent stayed in a thinking state and reported a file access error during tasks."
+  },
+  {
+    "repo": "Abhishek764/opensky",
+    "account": 248561682,
+    "url": "https://github.com/Abhishek764/opensky/issues/28#issuecomment-7863855986",
+    "date": "2026-12-19",
+    "status": "Finished",
+    "os": "Windows",
+    "task": "Setup",
+    "detail": "The reporter got the app running with assistance after provider errors, but found it very slow."
+  },
+  {
+    "repo": "Anil-matcha/open-skydive",
+    "account": 77314067,
+    "url": "https://github.com/Anil-matcha/open-skydive/issues/735",
+    "date": "2026-12-19",
+    "status": "Blocked",
+    "os": "macOS",
+    "task": "Desktop automation",
+    "detail": "A typed arithmetic request in background mode stayed unanswered for about 80 seconds before the tester stopped it."
+  },
+  {
+    "repo": "Anil-matcha/open-skydive",
+    "account": 297182909,
+    "url": "https://github.com/Anil-matcha/open-skydive/issues/722",
+    "date": "2026-12-18",
+    "status": "Mixed",
+    "os": "macOS",
+    "task": "Voice",
+    "detail": "Typed dry runs worked, but Live voice disconnected and the key field would not accept input in 0.2.0."
+  },
+  {
+    "repo": "lymvista/DeskDive",
+    "account": 98562993,
+    "url": "https://github.com/lymvista/DeskDive/issues/161",
+    "date": "2026-12-19",
+    "status": "Mixed",
+    "os": "Windows",
+    "task": "Browsing",
+    "detail": "DeskDive 0.4.0 opened YouTube in Chrome, but the browser stayed behind other windows."
+  },
+  {
+    "repo": "lymvista/DeskDive",
+    "account": 54518771,
+    "url": "https://github.com/lymvista/DeskDive/issues/134#issuecomment-7859544486",
+    "date": "2026-12-19",
+    "status": "Mixed",
+    "os": "Windows",
+    "task": "Desktop automation",
+    "detail": "In the 0.4.0 retest, the session returned to ready, but the annotation still could not be seen over a remote connection."
+  },
+  {
+    "repo": "lymvista/DeskDive",
+    "account": 25569324,
+    "url": "https://github.com/lymvista/DeskDive/issues/12#issuecomment-7766391123",
+    "date": "2026-12-16",
+    "status": "Finished",
+    "os": "macOS",
+    "task": "Voice",
+    "detail": "A local speech pipeline produced a reply with a screenshot on 0.2.0. Silence detection still caused long waits."
+  },
+  {
+    "repo": "lymvista/DeskDive",
+    "account": 302145222,
+    "url": "https://github.com/lymvista/DeskDive/issues/1#issuecomment-7767397641",
+    "date": "2026-12-16",
+    "status": "Finished",
+    "os": "Windows",
+    "task": "Voice",
+    "detail": "A tester completed several headset voice exchanges on 0.2.0 after a capture fix. Unexpected pauses remained."
+  },
+  {
+    "repo": "MiG-NJU/MiniSkydive",
+    "account": 38098776,
+    "url": "https://github.com/MiG-NJU/MiniSkydive/issues/7",
+    "date": "2026-12-19",
+    "status": "Blocked",
+    "os": "macOS",
+    "task": "Setup",
+    "detail": "After the first launch on Apple silicon, the background process started but the app could not connect to the voice model."
+  },
+  {
+    "repo": "Mars-CRM-Agent/OpenSkydive",
+    "account": 352359100,
+    "url": "https://github.com/Mars-CRM-Agent/OpenSkydive/issues/8",
+    "date": "2026-12-17",
+    "status": "Blocked",
+    "os": "Windows",
+    "task": "Voice",
+    "detail": "A tester could not start Doubao voice input with the new credential format on Windows 10, version 0.1.2."
+  },
+  {
+    "repo": "colonelpanic8/freefall",
+    "account": 181578527,
+    "url": "https://github.com/colonelpanic8/freefall/issues/56",
+    "date": "2026-12-17",
+    "status": "Blocked",
+    "os": "Android",
+    "task": "Setup",
+    "detail": "Freefall 0.8.1 closed on launch on a Xiaomi phone running Android 14."
+  },
+  {
+    "repo": "colonelpanic8/freefall",
+    "account": 153621572,
+    "url": "https://github.com/colonelpanic8/freefall/issues/2#issuecomment-7772542172",
+    "date": "2026-12-16",
+    "status": "Finished",
+    "os": "Linux",
+    "task": "Desktop automation",
+    "detail": "A user confirmed the GNOME Wayland input fix worked without extra setup."
+  },
+  {
+    "repo": "colonelpanic8/freefall",
+    "account": 151482698,
+    "url": "https://github.com/colonelpanic8/freefall/issues/73#issuecomment-7878816650",
+    "date": "2026-12-20",
+    "status": "Mixed",
+    "os": "Linux",
+    "task": "Setup",
+    "detail": "Version 0.13.1 returned an error on X11. A diagnostic request with a different client version established a session."
+  },
+  {
+    "repo": "saadkamal/opensky",
+    "account": 36715806,
+    "url": "https://github.com/saadkamal/opensky/issues/496",
+    "date": "2026-12-19",
+    "status": "Blocked",
+    "os": "Windows",
+    "task": "Browsing",
+    "detail": "A local model did not respond to spoken Polish commands to open a tab or YouTube on Windows 11."
+  },
+  {
+    "repo": "saadkamal/opensky",
+    "account": 52308947,
+    "url": "https://github.com/saadkamal/opensky/issues/4#issuecomment-7726862658",
+    "date": "2026-12-15",
+    "status": "Mixed",
+    "os": "Other",
+    "task": "Desktop automation",
+    "detail": "Controller tolerance reduced accidental pauses, but the tester still encountered click alignment problems."
+  },
+  {
+    "repo": "saadkamal/opensky",
+    "account": 291132842,
+    "url": "https://github.com/saadkamal/opensky/issues/2#issuecomment-7738398651",
+    "date": "2026-12-15",
+    "status": "Finished",
+    "os": "macOS",
+    "task": "Voice",
+    "detail": "A Mac user confirmed that the update in the microphone troubleshooting thread resolved their issue."
+  },
+  {
+    "repo": "saadkamal/opensky",
+    "account": 24375408,
+    "url": "https://github.com/saadkamal/opensky/issues/39#issuecomment-7755959113",
+    "date": "2026-12-16",
+    "status": "Mixed",
+    "os": "macOS",
+    "task": "Setup",
+    "detail": "Local setup worked, but the user reported output errors while trying to follow instructions."
+  },
+  {
+    "repo": "walidboulanouar/freefall",
+    "account": 166924647,
+    "url": "https://github.com/walidboulanouar/freefall/issues/2582",
+    "date": "2026-12-20",
+    "status": "Blocked",
+    "os": "macOS",
+    "task": "Creative work",
+    "detail": "A drawing task in Freefall 0.3.0 stopped during a mouse drag in background mode."
+  },
+  {
+    "repo": "walidboulanouar/freefall",
+    "account": 96470977,
+    "url": "https://github.com/walidboulanouar/freefall/issues/2555#issuecomment-7887038613",
+    "date": "2026-12-20",
+    "status": "Finished",
+    "os": "Windows",
+    "task": "Setup",
+    "detail": "The offline demo completed via separate commands on Windows. The Start menu launcher still dropped the options."
+  },
+  {
+    "repo": "walidboulanouar/freefall",
+    "account": 40578997,
+    "url": "https://github.com/walidboulanouar/freefall/issues/2539",
+    "date": "2026-12-20",
+    "status": "Mixed",
+    "os": "macOS",
+    "task": "Browsing",
+    "detail": "Freefall 0.3.0 typed single words in Safari but refused a phrase containing a space."
+  },
+  {
+    "repo": "walidboulanouar/freefall",
+    "account": 289365669,
+    "url": "https://github.com/walidboulanouar/freefall/issues/2538",
+    "date": "2026-12-20",
+    "status": "Mixed",
+    "os": "Windows",
+    "task": "Desktop automation",
+    "detail": "Notepad guidance worked in 0.3.0, but private background capture failed on Windows 10."
+  },
+  {
+    "repo": "walidboulanouar/freefall",
+    "account": 200798290,
+    "url": "https://github.com/walidboulanouar/freefall/issues/2526",
+    "date": "2026-12-20",
+    "status": "Blocked",
+    "os": "macOS",
+    "task": "Browsing",
+    "detail": "Clicks marked successful by Freefall 0.3.0 did not reach YouTube in Chrome."
+  },
+  {
+    "repo": "web-casa/divemakeup",
+    "account": 3777310,
+    "url": "https://github.com/web-casa/divemakeup/issues/14",
+    "date": "2026-12-20",
+    "status": "Blocked",
+    "os": "Linux",
+    "task": "Voice",
+    "detail": "On the 0.7.1 Linux preview, the recording button ended the session."
+  },
+  {
+    "repo": "web-casa/divemakeup",
+    "account": 80511378,
+    "url": "https://github.com/web-casa/divemakeup/issues/12",
+    "date": "2026-12-19",
+    "status": "Blocked",
+    "os": "macOS",
+    "task": "Setup",
+    "detail": "Live mode could not start even though two displays appeared authorized."
+  },
+  {
+    "repo": "web-casa/divemakeup",
+    "account": 83650978,
+    "url": "https://github.com/web-casa/divemakeup/issues/8",
+    "date": "2026-12-19",
+    "status": "Mixed",
+    "os": "macOS",
+    "task": "Desktop automation",
+    "detail": "Screen capture stayed paused on 0.5.3. Reverting to 0.5.2 restored it."
+  },
+  {
+    "repo": "Valen-Team/open-skydive",
+    "account": 8877136,
+    "url": "https://github.com/Valen-Team/open-skydive/issues/153",
+    "date": "2026-12-19",
+    "status": "Blocked",
+    "os": "Linux",
+    "task": "Desktop automation",
+    "detail": "On Ubuntu with X11, the app could not identify the display when asked to describe the screen."
+  },
+  {
+    "repo": "EschatiaLabs/localdive",
+    "account": 369683333,
+    "url": "https://github.com/EschatiaLabs/localdive/issues/47#issuecomment-7757510043",
+    "date": "2026-12-16",
+    "status": "Blocked",
+    "os": "Windows",
+    "task": "Desktop automation",
+    "detail": "Setup checks passed, but a typed request to open Notepad failed in the tiny profile."
+  },
+  {
+    "repo": "saadkamal/opensky",
+    "account": 259104910,
+    "url": "https://github.com/saadkamal/opensky/issues/548",
+    "date": "2026-12-20",
+    "status": "Blocked",
+    "os": "Windows",
+    "task": "Desktop automation",
+    "detail": "On Windows 11 with Gemini Live, an Opensky 0.9.3 tester reported that typing paused after a target-change warning."
+  },
+  {
+    "repo": "saadkamal/opensky",
+    "account": 181771720,
+    "url": "https://github.com/saadkamal/opensky/issues/546",
+    "date": "2026-12-20",
+    "status": "Mixed",
+    "os": "macOS",
+    "task": "Setup",
+    "detail": "A macOS report describes screen access failing after permission was granted on a source build of Opensky."
+  }
+]

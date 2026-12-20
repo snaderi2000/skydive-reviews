@@ -13,20 +13,38 @@ body:
     attributes:
       label: "Project"
       options:
+        - "Abhishek764/opensky"
         - "Anil-matcha/open-skydive"
         - "approximatelabs/OpenSkydive"
+        - "bigai-nlco/Doppio"
+        - "BOT-HARI-01/opendive"
+        - "carbongotfound/altitude"
+        - "castor639/airglide"
+        - "colonelpanic8/freefall"
+        - "EschatiaLabs/localdive"
         - "etoilee-ai/openhoot"
+        - "icodehq/icode-dive"
+        - "kenveroworks/benson"
+        - "lymvista/DeskDive"
         - "Mars-CRM-Agent/OpenSkydive"
+        - "MiG-NJU/MiniSkydive"
+        - "milind-soni/tiptour-macos"
         - "nafisfaysal/OpenSkydive"
         - "Nexting-ai/open-skydive"
         - "Rikinshah787/open-skydive"
         - "saadkamal/opensky"
+        - "starixs/StarDive"
         - "Steelman-Labs/open-skydive"
+        - "the-ternellius/OpenPeeP"
         - "ThinkFlowLab/openSkydive"
+        - "TianyuCodings/NanoSkydive"
         - "UllrAI/OpenSkydive"
         - "Valen-Team/open-skydive"
         - "walidboulanouar/freefall"
+        - "web-casa/divemakeup"
         - "wr-web/openskydive"
+        - "zicojiao/opendive"
+        - "zqkra/cloudglide"
     validations:
       required: true
   -
@@ -37,6 +55,7 @@ body:
         - "macOS"
         - "Windows"
         - "Linux"
+        - "Android"
         - "Other"
     validations:
       required: true
@@ -49,6 +68,8 @@ body:
         - "Coding"
         - "Documents and data"
         - "Creative work"
+        - "Setup"
+        - "Voice"
         - "Desktop automation"
         - "Other"
     validations:
@@ -67,6 +88,7 @@ body:
       options:
         - "Finished unaided"
         - "Finished with help"
+        - "Partly worked"
         - "Did not finish"
         - "Setup failed"
     validations:

@@ -1,13 +1,24 @@
-function score(rows){
-  const eligible=rows.filter(x=>x.independent)
-  const n=eligible.length
-  const wins=eligible.filter(x=>['Finished unaided','Finished with help'].includes(x.outcome)&&x.again==='Yes').length
-  const p=wins/(n||1), z=1.96
-  const center=wins+z*z/2, spread=z*Math.sqrt(n*p*(1-p)+z*z/4)
-  const bounds=[center-spread,center+spread].map(x=>Math.round(100*x/(n+z*z)))
-  return {n,wins,percent:n>=5?Math.round(100*p):null,bounds,
-    unaided:eligible.filter(x=>x.outcome==='Finished unaided').length,
-    repeat:eligible.filter(x=>x.repeat==='Yes').length,
-    failed:eligible.filter(x=>x.outcome==='Setup failed').length}
+// Select one report per account and repository before applying user filters.
+function combine(imports,direct){
+  const chosen=new Map()
+  const key=x=>x.repo+':'+x.account
+  for(const x of [...imports].sort((a,b)=>a.date.localeCompare(b.date))){
+    chosen.set(key(x),{...x,source:'GitHub'})
+  }
+  for(const x of direct){
+    const k=key(x)
+    if(!x.independent){chosen.delete(k);continue}
+    const status=x.outcome.startsWith('Finished')?'Finished':x.outcome==='Partly worked'?'Mixed':'Blocked'
+    chosen.set(k,{...x,source:'Direct',status,url:'https://github.com/snaderi2000/skydive-reviews/issues/'+x.number})
+  }
+  return [...chosen.values()].sort((a,b)=>b.date.localeCompare(a.date))
 }
-if(typeof module!=='undefined')module.exports=score
+function score(rows){
+  const direct=rows.filter(x=>x.source==='Direct')
+  const counts=['Finished','Mixed','Blocked'].map(k=>rows.filter(x=>x.status===k).length)
+  return {n:rows.length,counts,direct:direct.length,
+    share:rows.length?counts[0]/rows.length:null,
+    again:direct.filter(x=>x.again==='Yes').length,
+    repeat:direct.filter(x=>x.repeat==='Yes').length}
+}
+if(typeof module!=='undefined')module.exports={score,combine}

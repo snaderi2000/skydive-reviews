@@ -7,10 +7,10 @@ REPO = 'snaderi2000/skydive-reviews'
 projects = json.loads(Path('docs/projects.json').read_text())
 fields = {
     'Project': projects,
-    'Platform': ['macOS','Windows','Linux','Other'],
-    'Task': ['Browsing','Coding','Documents and data','Creative work','Desktop automation','Other'],
+    'Platform': ['macOS','Windows','Linux','Android','Other'],
+    'Task': ['Browsing','Coding','Documents and data','Creative work','Setup','Voice','Desktop automation','Other'],
     'Version and model': 'Include the version and model if known, or enter Unknown.',
-    'Outcome': ['Finished unaided','Finished with help','Did not finish','Setup failed'],
+    'Outcome': ['Finished unaided','Finished with help','Partly worked','Did not finish','Setup failed'],
     'Would you choose it again over your usual method for this task?': ['Yes','Unsure','No'],
     'Used on another day for a real task?': ['Yes','No','Too early to tell'],
     'What happened?': 'Describe your latest real task and the result in 15 to 700 characters. Include any intervention or setup failure. No private information.',
@@ -58,7 +58,7 @@ def export(issues,now):
         repo,os,task,setup,outcome,again,repeat,detail,role = answers
         if not 15<=len(detail)<=700 or not 1<=len(setup)<=140 or detail=='_No response_':
             continue
-        result[(x['user']['id'],repo)] = dict(repo=repo,os=os,task=task,setup=setup,outcome=outcome,again=again,repeat=repeat,detail=detail,independent=role=='Independent user',number=x['number'],date=x['updated_at'][:10])
+        result[(x['user']['id'],repo)] = dict(account=x["user"]["id"],repo=repo,os=os,task=task,setup=setup,outcome=outcome,again=again,repeat=repeat,detail=detail,independent=role=='Independent user',number=x['number'],date=x['updated_at'][:10])
     return sorted(result.values(),key=lambda row:row['date'],reverse=True)
 
 if __name__=='__main__':
