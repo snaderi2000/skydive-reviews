@@ -1,4 +1,4 @@
-name: Calibrate Sol on 50 frozen examples
+name: Calibrate Sol on 100 fresh GitHub examples
 on: workflow_dispatch
 permissions:
   contents: read
@@ -15,5 +15,5 @@ jobs:
       - name: Classify once without reference labels
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          SOL_PILOT_INPUT: ${{ secrets.SOL_PILOT_INPUT }}
+          SOL_PILOT_INPUT: ${{ secrets.SOL_PILOT_INPUT_V2 }}
         run: python3 -I analysis/calibrate.py --live
